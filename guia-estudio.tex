@@ -1,0 +1,739 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=2cm,bottom=2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[sfdefault,book]{FiraSans}
+\usepackage{amssymb,pifont,array,colortbl,booktabs,xcolor,tikz,graphicx,multicol,enumitem}
+\usepackage[normalem]{ulem}
+\usepackage{titlesec,titletoc,needspace}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- paleta (la de las diapositivas) ----------
+\definecolor{Petroleo}{HTML}{1F4E5F}
+\definecolor{ColRaiz}{HTML}{1F4E5F}
+\definecolor{ColTerm}{HTML}{C8553D}
+\definecolor{ColO}{HTML}{2A9D8F}
+\definecolor{ColA}{HTML}{E9A23B}
+\definecolor{Bota}{HTML}{F9DED7}
+\definecolor{Gris}{HTML}{8A8A8A}
+\definecolor{Suave}{HTML}{EEF3F4}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=1pt,topsep=3pt}
+\pagestyle{plain}
+
+% ---------- títulos ----------
+\titleformat{\section}{\color{Petroleo}\huge\bfseries}{\thesection}{0.5em}{}[{\color{ColTerm}\titlerule[2pt]}]
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\titleformat{\subsection}{\color{Petroleo}\Large\bfseries}{\thesubsection}{0.6em}{}[{\color{ColTerm}\titlerule[1pt]}]
+\titlespacing*{\subsection}{0pt}{18pt}{8pt}
+\titleformat{\subsubsection}{\color{Petroleo}\large\bfseries}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{12pt}{3pt}
+\newcommand{\capitulo}[2]{\clearpage\section{#1}{\color{Gris}#2}\par}
+\newcommand{\gl}[1]{\enspace{\small\color{Gris}#1}} % subtítulo en inglés
+
+% ---------- código de colores ----------
+\newcommand{\verbo}[2]{{\color{ColRaiz}#1}{\color{ColTerm}\textbf{#2}}}
+\newcommand{\C}[1]{\textcolor{ColTerm}{\textbf{#1}}}     % lo que cambia
+\newcommand{\B}[1]{\cellcolor{Bota}#1}                    % casilla de la bota
+\newcommand{\mo}[1]{\textcolor{ColO}{\textbf{#1}}}        % masculino
+\newcommand{\fa}[1]{\textcolor{ColA}{\textbf{#1}}}        % femenino
+\newcommand{\R}[1]{\textcolor{ColO}{\textbf{#1}}}         % pronombre reflexivo / de gustar
+\newcommand{\mal}[1]{\textcolor{Gris}{\sout{#1}}\,\textcolor{ColTerm}{\ding{55}}}
+\newcommand{\bien}{\textcolor{ColO}{\ding{51}}}
+\newcommand{\ojo}{\textcolor{ColTerm}{\bfseries Watch out!}\enspace}
+\newcommand{\ic}[1]{\raisebox{-0.25em}{\includegraphics[height=1.25em]{iconos/#1}}}
+\newcommand{\icg}[1]{\includegraphics[height=2.2em]{iconos/#1}}
+\newcommand{\ej}{\par\smallskip\hspace*{1em}}
+
+\newcommand{\tabla}[8][]{%
+  \begin{tabular}[t]{@{}>{\color{Gris}}r@{\enspace}l@{}}
+  \multicolumn{2}{@{}l}{\textbf{\color{Petroleo}#2}\enspace{\small\color{Gris}#1}}\\[2pt]
+  yo & #3\\ tú & #4\\ él, ella & #5\\ nosotros & #6\\ vosotros & #7\\ ellos, ellas & #8
+  \end{tabular}}
+
+\newcommand{\memoria}[1]{%
+  \begin{center}\begin{tikzpicture}
+  \node[draw=ColA,line width=2pt,rounded corners=6pt,inner sep=10pt,text width=\linewidth-24pt] {#1};
+  \end{tikzpicture}\end{center}}
+
+% ---------- índice ----------
+\titlecontents{section}[0em]{\vspace{6pt}\bfseries\color{Petroleo}}{\thecontentslabel\enspace}{}{\hfill\contentspage}
+\titlecontents{subsection}[1.6em]{\small}{\thecontentslabel\enspace}{}{\titlerule*[0.6pc]{.}\contentspage}
+
+\begin{document}
+
+% ================================================================
+{\color{Petroleo}\Huge\bfseries Guía de estudio}\par\vspace{2pt}
+{\Large\color{Gris}Spanish 1 · Examen final}\par
+\vspace{6pt}{\color{ColTerm}\rule{\linewidth}{2pt}}
+
+\textbf{How to use this guide.} Study it from top to bottom: each section only uses what comes before it. Theory and examples are in Spanish; explanations are in English. The numbers (1.4, 3.2\ldots) are the ones your exam correction refers to.
+
+\textbf{Colour code.}\enspace
+\verbo{habl}{amos}: stem / ending \quad
+\C{ue}: what changes \quad
+\colorbox{Bota}{\strut vowel change} \quad
+alt\mo{o} / alt\fa{a}: masculine / feminine \quad
+\mal{error}
+
+\vspace{4pt}
+\begin{multicols}{2}
+\setcounter{tocdepth}{2}
+\makeatletter\@starttoc{toc}\makeatother
+\end{multicols}
+
+% ================================================================
+\setcounter{section}{-1}
+\capitulo{Antes de empezar}{Before you start · Unidades 1–2}
+
+\subsection[Los pronombres]{Los pronombres \gl{Subject pronouns}}
+
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l@{\qquad}l l@{}}
+yo & \color{Gris}I & nosotros, nosotras & \color{Gris}we\\
+tú & \color{Gris}you & vosotros, vosotras & \color{Gris}you (plural)\\
+él, ella, usted & \color{Gris}he, she, you (formal) & ellos, ellas, ustedes & \color{Gris}they, you (plural, formal)\\
+\end{tabular}\end{center}
+
+\ojo Usted / ustedes use the same verb form as él / ellos: \textit{usted tiene, ustedes tienen}.
+
+\subsection[El presente regular]{El presente regular \gl{Regular present tense}}
+
+Remove \textbf{-ar, -er} or \textbf{-ir} to get the stem, then add the ending for each person. Verbs that don't follow this pattern are irregular (§\,1.4).
+
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\tabla{hablar}{\verbo{habl}{o}}{\verbo{habl}{as}}{\verbo{habl}{a}}{\verbo{habl}{amos}}{\verbo{habl}{áis}}{\verbo{habl}{an}}\hspace{1.6cm}
+\tabla{comer}{\verbo{com}{o}}{\verbo{com}{es}}{\verbo{com}{e}}{\verbo{com}{emos}}{\verbo{com}{éis}}{\verbo{com}{en}}\hspace{1.6cm}
+\tabla{vivir}{\verbo{viv}{o}}{\verbo{viv}{es}}{\verbo{viv}{e}}{\verbo{viv}{imos}}{\verbo{viv}{ís}}{\verbo{viv}{en}}
+\end{center}
+
+\begin{itemize}
+\item Desayun\C{o} con mi madre. \quad Mi padre llev\C{a} gafas. \quad Viv\C{imos} en Sevilla.
+\end{itemize}
+
+\subsection[Masculino, femenino, singular, plural]{Masculino, femenino, singular, plural \gl{Agreement}}
+
+Article, noun and adjective all match: same gender, same number.
+
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}r l l@{}}
+ & \textbf{singular} & \textbf{plural}\\\midrule
+\color{Gris}masculino & \mo{el} chic\mo{o} alt\mo{o} & \mo{los} chic\mo{os} alt\mo{os}\\
+\color{Gris}femenino & \fa{la} chic\fa{a} alt\fa{a} & \fa{las} chic\fa{as} alt\fa{as}\\
+\end{tabular}\end{center}
+
+\begin{itemize}
+\item \textbf{Number.} Ends in a vowel $\to$ \C{+s}. Ends in a consonant $\to$ \C{+es}.\par\smallskip
+\begin{tabular}{@{\hspace{1em}}l@{\qquad}l@{}}
+alto $\to$ alto\C{s} & fácil $\to$ fácil\C{es}\\
+interesante $\to$ interesante\C{s} & azul $\to$ azul\C{es}\\
+\end{tabular}
+\item \textbf{Gender.} Adjectives ending in \textbf{-e} or in a consonant are the same for masculine and feminine.\par\smallskip
+\begin{tabular}{@{\hspace{1em}}l@{\quad}l@{}}
+el libro interesant\textbf{e} & la clase interesant\textbf{e}\\
+el examen difíci\textbf{l} & la lengua difíci\textbf{l}\\
+\end{tabular}
+\item \textbf{Neutral = masculine.} We use it for plurals that include both genders:\ej
+\textit{mis primos} (Juan y Ana) · \textit{los padres} (el padre y la madre) · \textit{los abuelos} (el abuelo y la abuela)
+\end{itemize}
+
+\ojo La historia es aburrid\fa{a} \bien \quad \mal{La historia es aburrido}\\
+\phantom{\ojo}Las matemáticas son difícil\C{es} \bien \quad \mal{son difícil}
+
+\subsection[Las preguntas]{Las preguntas \gl{Question words}}
+
+Always with an accent and with \textbf{¿ \ldots ?}
+
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l >{\color{Gris}}l l l@{}}
+\textbf{¿Qué?} & what & ¿Qué hora es? & Son las tres.\\
+\textbf{¿A qué hora?} & at what time & ¿A qué hora cenas? & A las nueve.\\
+\textbf{¿Cómo?} & how · what … like & ¿Cómo es tu padre? & Es alto y moreno.\\
+\textbf{¿Cuándo?} & when & ¿Cuándo tienes música? & Los lunes.\\
+\textbf{¿Cuántos? ¿Cuántas?} & how many & ¿Cuántos años tienes? & Tengo trece años.\\
+\textbf{¿De dónde?} & where … from & ¿De dónde eres? & Soy española.\\
+\textbf{¿Dónde?} & where & ¿Dónde vives? & En Sevilla.\\
+\textbf{¿Quién?} & who & ¿Quién es Rosa? & Es mi tía.\\
+\textbf{¿Cuál? ¿Cuáles?} & which & ¿Cuál es tu asignatura favorita? & La música.\\
+\end{tabular}\end{center}
+
+\textbf{¿Cuántos / cuántas?} agrees with the noun: ¿Cuánt\mo{os} ojos? · ¿Cuánt\fa{as} orejas? (§\,4.1)
+
+% ================================================================
+\capitulo{Mi día}{My day · Unidad 3, Lección 5}
+
+\subsection[La hora]{La hora \gl{Telling the time}}
+
+\begin{center}\renewcommand{\arraystretch}{1.35}\large
+\begin{tabular}{@{}r@{\qquad}l@{}}
+1:00 & \C{Es la} una (en punto).\\
+2:00 & \C{Son las} dos.\\
+7:05 & Son las siete \textbf{y cinco}.\\
+8:15 & Son las ocho \textbf{y cuarto}.\\
+7:30 & Son las siete \textbf{y media}.\\
+2:45 & Son las \C{tres} \textbf{menos cuarto}.\\
+9:50 & Son las \C{diez} \textbf{menos diez}.\\
+\end{tabular}\end{center}
+
+\begin{itemize}
+\item Up to :30 $\to$ \textbf{y}. After :30 $\to$ next hour \textbf{menos}: 2:45 = \textit{las tres menos cuarto}.
+\item \textbf{1 o'clock is singular}: es \textbf{la} una, a \textbf{la} una. All the rest: son \textbf{las}, a \textbf{las}.
+\end{itemize}
+
+\subsubsection{¿Qué hora es? / ¿A qué hora\ldots?}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l@{\quad$\to$\quad}l l@{}}
+¿Qué hora es? & \textbf{Son las} ocho. & \color{Gris}now\\
+¿A qué hora empiezan las clases? & \textbf{A las} ocho y cuarto. & \color{Gris}when something happens\\
+\end{tabular}\end{center}
+
+\begin{itemize}
+\item With an hour: a las ocho \textbf{de la} mañana · a las cinco \textbf{de la} tarde · a las diez \textbf{de la} noche
+\item Without an hour: \textbf{por la} mañana · \textbf{por la} tarde · \textbf{por la} noche
+\end{itemize}
+
+\ojo \mal{Son la una} $\to$ Es la una \bien \qquad \mal{a las una} $\to$ a la una \bien
+
+\subsection[Las actividades del día]{Las actividades del día \gl{Daily activities}}
+
+All the verbs below are in the \textbf{yo} form, so the reflexive pronoun is always \R{me} (§\,1.3). \C{Red} letters = irregular (§\,1.4).
+
+\begin{center}\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{@{}c l @{\qquad} c l @{\qquad} c l@{}}
+\icg{23f0} & \R{me} desp\C{ie}rto & \icg{1f963} & desayuno & \icg{1f3e0} & v\C{ue}lvo a casa\\
+\icg{1f464} & \R{me} levanto & \icg{1f3eb} & \C{voy} al instituto & \icg{1f4dd} & ha\C{go} los deberes\\
+\icg{1f6bf} & \R{me} ducho & \icg{1f35d} & como & \icg{26bd} & j\C{ue}go al fútbol\\
+\icg{1f455} & \R{me} v\C{i}sto & \icg{1f6b2} & sal\C{go} del instituto & \icg{1f6cc} & \R{me} ac\C{ue}sto\\
+\end{tabular}\end{center}
+
+\needspace{8\baselineskip}The same activities with the other persons:
+
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\color{Gris}}l l@{}}
+In the tú form & \R{te} desp\C{ie}rtas a las siete.\\
+In the él / ella form & Marta \R{se} v\C{i}ste y desayuna.\\
+In the nosotros form & \R{nos} levantamos a las siete y cuarto.\\
+In the vosotros form & \R{os} acostáis a las diez.\\
+In the ellos / ellas form & Pablo y Marta v\C{ue}lven a casa y \R{se} duchan.\\
+\end{tabular}\end{center}
+
+\subsection[Los verbos reflexivos]{Los verbos reflexivos \gl{Reflexive verbs}}
+
+A verb is \textbf{reflexive} when the action goes back to the same person who does it.
+
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l l l@{}}
+\textbf{reflexive} & Yo \R{me} levanto. & I get \textbf{myself} up. \color{Gris}(it goes back to the same person)\\
+\textbf{direct object} & Yo \textbf{te} levanto. & I get \textbf{you} up. \color{Gris}(the action goes to another person)\\
+\end{tabular}\end{center}
+
+In the reflexive use, the pronoun (\R{me, te, se, nos, os, se}) and the verb ending refer to the same person:
+
+\begin{center}\renewcommand{\arraystretch}{1.25}\large
+\begin{tabular}{@{}>{\color{Gris}}r@{\quad}l@{}}
+yo & \R{me} \verbo{levant}{o}\\
+tú & \R{te} \verbo{levant}{as}\\
+él, ella & \R{se} \verbo{levant}{a}\\
+nosotros & \R{nos} \verbo{levant}{amos}\\
+vosotros & \R{os} \verbo{levant}{áis}\\
+ellos, ellas & \R{se} \verbo{levant}{an}\\
+\end{tabular}\end{center}
+
+\textbf{The clue: -se.} If the infinitive ends in \textbf{-se} (\textit{levantar\R{se}}), the verb is used reflexively. \textbf{In the exam, these verbs only appear in their reflexive use.}
+
+Reflexive verbs you need to know:\\
+\hspace*{1em}levantarse · despertarse · ducharse · vestirse · peinarse · acostarse
+
+\ojo \R{Se} is only used as a reflexive pronoun (él, ella, usted, ellos, ellas, ustedes). Don't worry: direct object pronouns will \textbf{not} appear in the exam.
+
+With reflexive verbs, remember agreement: the pronoun and the verb ending must both match the subject.
+\ej \mal{Yo se levanto} $\to$ Yo \R{me} levanto \bien \qquad \mal{Ellos se acuesto} $\to$ Ellos se ac\C{ue}st\C{an} \bien
+
+\subsection[Los verbos irregulares]{Los verbos irregulares \gl{Irregular verbs}}
+
+Three types: \textbf{cambio vocálico}, \textbf{irregulares en primera persona} and \textbf{totalmente irregulares}.
+
+\subsubsection{A. Cambio vocálico \gl{stem-changing verbs}}
+
+The vowel of the stem changes in yo, tú, él and ellos (shaded). Nosotros and vosotros: \textbf{no change}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\color{Gris}}r@{\quad}l@{\qquad}l@{\qquad}l@{\qquad}l@{}}
+ & \textbf{e $\to$ \C{ie}} & \textbf{o $\to$ \C{ue}} & \textbf{u $\to$ \C{ue}} & \textbf{e $\to$ \C{i}}\\
+ & empezar & volver & jugar & vestirse\\\hline
+yo       & \B{emp\C{ie}zo}  & \B{v\C{ue}lvo}  & \B{j\C{ue}go}  & \B{me v\C{i}sto}\\
+tú       & \B{emp\C{ie}zas} & \B{v\C{ue}lves} & \B{j\C{ue}gas} & \B{te v\C{i}stes}\\
+él, ella & \B{emp\C{ie}za}  & \B{v\C{ue}lve}  & \B{j\C{ue}ga}  & \B{se v\C{i}ste}\\
+nosotros & empezamos & volvemos & jugamos & nos vestimos\\
+vosotros & empezáis  & volvéis  & jugáis  & os vestís\\
+ellos, ellas & \B{emp\C{ie}zan} & \B{v\C{ue}lven} & \B{j\C{ue}gan} & \B{se v\C{i}sten}\\\hline
+\small same type & \small despertarse & \small acostarse, dormir & \small only jugar & \small decir\\
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item Me desp\C{ie}rto a las siete. \quad Las clases emp\C{ie}zan a las ocho.
+\item V\C{ue}lvo a casa a las tres. \quad Me ac\C{ue}sto a las diez. \quad Pablo d\C{ue}rme ocho horas.
+\item J\C{ue}go al baloncesto. \quad Me v\C{i}sto. \quad Ellos d\C{i}cen «hola».
+\end{itemize}
+
+\ojo Never in nosotros / vosotros:\enspace volvemos \bien\enspace \mal{vuelvemos} \quad jugamos \bien\enspace \mal{juegamos}
+
+\textbf{\color{Petroleo}Fun fact.} In some places (traditional Spanish of New Mexico, and Chicano Spanish in the US) people keep the vowel change in the nosotros form too, in some tenses: \textit{d\C{ue}rmanos}, \textit{v\C{ue}lemos} (standard: \textit{durmamos}, \textit{volemos}). In standard Spanish, and in your exam, nosotros and vosotros never change.
+
+\subsubsection{B. Irregulares en primera persona \gl{only yo is irregular: -go}}
+
+Only \textbf{yo} changes. Some verbs are \textbf{mixed}: -go in yo, and a vowel change in the rest.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\tabla{salir}{sal\C{go}}{sales}{sale}{salimos}{salís}{salen}\hfill
+\tabla{hacer}{ha\C{go}}{haces}{hace}{hacemos}{hacéis}{hacen}\hfill
+\tabla[-go + e$\to$ie]{tener}{ten\C{go}}{\B{t\C{ie}nes}}{\B{t\C{ie}ne}}{tenemos}{tenéis}{\B{t\C{ie}nen}}\hfill
+\tabla[-go + e$\to$i]{decir}{di\C{go}}{\B{d\C{i}ces}}{\B{d\C{i}ce}}{decimos}{decís}{\B{d\C{i}cen}}
+\end{center}
+
+\begin{itemize}
+\item Sal\C{go} del instituto a las tres. \quad Ha\C{go} los deberes. \quad Ten\C{go} trece años. \quad Di\C{go} «buenos días».
+\end{itemize}
+
+\subsubsection{C. Verbos totalmente irregulares \gl{totally irregular}}
+
+They don't look like the infinitive. You know them from last semester (tables in the Appendix).
+
+\textbf{ser}: soy, eres, es, somos, sois, son \qquad \textbf{ir}: voy, vas, va, vamos, vais, van
+
+\vspace{8pt}
+\memoria{%
+  \textbf{\large\color{Petroleo}D. Para el examen}\enspace{\color{ColA}\Large$\bigstar$}\par\smallskip\textbf{Study these four especially for the exam.}\par
+  {\small\color{Gris}Learn the whole table of each one by heart.}\par\medskip
+  \renewcommand{\arraystretch}{1.15}
+  \tabla[u $\to$ ue]{JUGAR}{j\C{ue}go}{j\C{ue}gas}{j\C{ue}ga}{jugamos}{jugáis}{j\C{ue}gan}\hfill
+  \tabla[o $\to$ ue]{VOLVER}{v\C{ue}lvo}{v\C{ue}lves}{v\C{ue}lve}{volvemos}{volvéis}{v\C{ue}lven}\hfill
+  \tabla[-go + e $\to$ ie]{TENER}{ten\C{go}}{t\C{ie}nes}{t\C{ie}ne}{tenemos}{tenéis}{t\C{ie}nen}\hfill
+  \tabla[-go + e $\to$ i]{DECIR}{di\C{go}}{d\C{i}ces}{d\C{i}ce}{decimos}{decís}{d\C{i}cen}}
+
+\subsubsection{From the text to the infinitive}
+
+Undo the change and add -ar / -er / -ir (and -se if there is me, te, se\ldots).
+
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{\enspace$\to$\enspace}l @{\qquad\qquad} l@{\enspace$\to$\enspace}l@{}}
+v\C{ue}lvo & volver & sal\C{go} & salir\\
+emp\C{ie}zan & empezar & ha\C{go} & hacer\\
+j\C{ue}go & jugar & \R{me} desp\C{ie}rto & despertar\R{se}\\
+d\C{ue}rme & dormir & \R{se} v\C{i}ste & vestir\R{se}\\
+\C{voy}, \C{va} & ir & \R{me} ac\C{ue}sto & acostar\R{se}\\
+\end{tabular}\end{center}
+
+\subsubsection{How to spot the wrong form}
+
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l l l@{}}
+\mal{empezo}, \mal{acosto}, \mal{dorme} & vowel-change verb, but no change & $\to$ empiezo, acuesto, duerme\\
+\mal{veste}, \mal{decen} & vowel-change verb, but no change & $\to$ viste, dicen\\
+\mal{vuelvemos}, \mal{juegamos} & change in nosotros / vosotros & $\to$ volvemos, jugamos\\
+\mal{salo}, \mal{haco} & forgot the -go & $\to$ salgo, hago\\
+\mal{jugas} & u$\to$ue missing & $\to$ juegas\\
+\end{tabular}\end{center}
+
+% ------------------------------------------------
+\subsection[Contar el día]{Contar el día \gl{Telling your day}}
+
+\subsubsection{¿Cuándo? \gl{when}}
+todos los días · por la mañana · por la tarde · por la noche · a las siete
+
+\subsubsection{¿Y luego? \gl{in order}}
+\begin{center}\large
+\textbf{primero} \quad$\to$\quad \textbf{luego} = \textbf{después} = \textbf{más tarde} \quad$\to$\quad \textbf{finalmente}
+\end{center}
+\textit{5 minutos después · 15 minutos más tarde}
+
+\subsubsection{a · en · con · de}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l l l@{}}
+\textbf{a} & where you go, the hour & voy \textbf{al} instituto · vuelvo \textbf{a} casa · \textbf{a} las tres\\
+\textbf{en} & how you travel & \textbf{en} bicicleta · \textbf{en} autobús · (\textbf{a} pie)\\
+\textbf{con} & who with & desayuno \textbf{con} mi madre\\
+\textbf{de} & where you leave from & salgo \textbf{del} instituto\\
+\end{tabular}\end{center}
+
+\textbf{a + el = al} \quad \textbf{de + el = del}: \textit{voy \textbf{al} instituto} (\mal{a el}), \textit{salgo \textbf{del} instituto} (\mal{de el}). Also \textit{juego \textbf{al} fútbol}.
+
+\subsubsection{All together}
+\begin{quote}
+\textbf{Todos los días} \R{me} desp\C{ie}rto \textbf{a las siete}. \textbf{Primero} \R{me} ducho y \textbf{luego} desayuno \textbf{con} mi madre. \textbf{Después} \C{voy} \textbf{al} instituto \textbf{en} bicicleta. \textbf{Por la tarde} sal\C{go} \textbf{del} instituto \textbf{a las tres} y ha\C{go} los deberes. \textbf{Finalmente}, \R{me} ac\C{ue}sto \textbf{a las diez y media}.
+\end{quote}
+
+% ================================================================
+\capitulo{Mis gustos y opiniones}{My likes and opinions · Unidad 3, Lección 6}
+
+\subsection[Las asignaturas y los días]{Las asignaturas y los días \gl{School subjects and days}}
+
+Learn them \textbf{with the article}: you need it for gustar (§\,2.3).
+
+\begin{multicols}{3}
+\mo{el} inglés\\ \mo{el} francés\\ \mo{el} dibujo\\
+\fa{la} lengua\\ \fa{la} música\\ \fa{la} historia\\
+\fa{la} geografía\\ \fa{la} tecnología\\ \fa{la} educación física\\
+\fa{las} matemáticas\\ \fa{las} ciencias naturales\\ \mo{los} idiomas
+\end{multicols}
+
+\textbf{Los días}: lunes · martes · miércoles · jueves · viernes · sábado · domingo \quad(lower case)
+
+\textbf{los} lunes = every Monday: \textit{Los lunes tengo matemáticas y música.}
+
+\subsection[La negación]{La negación \gl{Negative sentences}}
+
+\textbf{no} goes before the verb, and before me / te / se\ldots
+
+\ej No tengo francés los martes. \quad \textbf{No} \R{me} gustan las matemáticas. \quad \textbf{No} \R{me} levanto a las seis.
+
+\subsection[El verbo gustar]{El verbo gustar \gl{To like}}
+
+In Spanish the thing you like does the action: \textit{la música \textbf{me gusta}} = \textit{music pleases me}. So the verb agrees with the \textbf{thing}, not with the person.
+
+\begin{center}\renewcommand{\arraystretch}{1.3}\large
+\begin{tabular}{@{}l l l l@{}}
+(A mí) & \R{me} & & \\
+(A ti) & \R{te} & \textbf{gusta} & + singular: \textit{la música}\\
+(A él, a ella, a Pablo) & \R{le} & & + verb: \textit{jugar}\\
+(A nosotros) & \R{nos} & & \\
+(A vosotros) & \R{os} & \textbf{gustan} & + plural: \textit{las matemáticas}\\
+(A ellos, a mis padres) & \R{les} & & \\
+\end{tabular}\end{center}
+
+\begin{itemize}
+\item Me gust\C{a} \textbf{el} chocolate. \quad Me gust\C{an} \textbf{los} deportes. \quad Me gust\C{a} \textbf{jugar} al baloncesto.
+\item A Pablo \R{le} gusta la educación física. \quad A mis padres \R{les} gusta la música.
+\item How much: me gusta \textbf{mucho} · no me gusta \textbf{nada}
+\end{itemize}
+
+\ojo Two common mistakes:
+\ej \mal{Me gusta las matemáticas} $\to$ Me gust\C{an} las matemáticas \bien \qquad \mal{A Pablo te gusta} $\to$ A Pablo \R{le} gusta \bien
+
+\ojo Look at the \textbf{thing}, not at the person:
+\ej A Marta \R{le} gust\C{an} las matemáticas. \quad (one girl, but \textit{las matemáticas} is plural)
+\ej A mis padres \R{les} gust\C{a} la música. \quad (two people, but \textit{la música} is singular)
+
+\subsection[Acuerdo y desacuerdo]{Acuerdo y desacuerdo \gl{Agreeing and disagreeing}}
+
+\begin{center}\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l | l | l@{}}
+ & \textbf{\color{ColO}I agree} & \textbf{\color{ColTerm}I disagree}\\\hline
+Me gusta el inglés. \ic{1f44d} & A mí \textbf{también}. & A mí \textbf{no}.\\
+No me gustan los lunes. \ic{1f44e} & A mí \textbf{tampoco}. & A mí \textbf{sí}.\\
+\end{tabular}\end{center}
+
+Trick: \textbf{también} / \textbf{tampoco} = me too. \textbf{sí} / \textbf{no} = the opposite.
+
+\subsection[Opinar: ser + muy + adjetivo]{Opinar: ser + muy + adjetivo \gl{Giving an opinion}}
+
+\begin{center}\large
+el inglés \textbf{es} (muy) \ldots \qquad las matemáticas \textbf{son} (muy) \ldots
+\end{center}
+
+interesante · aburrido/a · divertido/a · fácil · difícil
+
+\begin{itemize}
+\item La música es muy divertid\fa{a}. \quad El inglés es muy fácil. \quad Las ciencias son muy aburrid\fa{as}.
+\item The adjective agrees with the subject (§\,0.3): \textit{las matemáticas son muy difícil\C{es}}.
+\end{itemize}
+
+\subsection[¿Muy o mucho?]{¿Muy o mucho? \gl{Very or a lot}}
+
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}l l l@{}}
+\textbf{muy} & + adjective & es \textbf{muy} interesante · es \textbf{muy} alto · tiene el pelo \textbf{muy} largo\\
+\textbf{mucho} & after a verb & me gusta \textbf{mucho} · estudio \textbf{mucho}\\
+\end{tabular}\end{center}
+
+\textbf{muy} never changes: \textit{son muy altas}. \qquad \ojo \mal{mucho interesante} $\to$ muy interesante \bien
+
+% ================================================================
+\capitulo{Mi familia}{My family · Unidad 4, Lección 7}
+
+\subsection[La familia y las mascotas]{La familia y las mascotas \gl{Family and pets}}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  p/.style={draw=Petroleo,line width=0.7pt,rounded corners=3pt,fill=white,inner sep=3pt,minimum width=2.3cm,align=center,font=\small}]
+  \node[p] (ab) at (-1.4,0) {\icg{1f474}\\ el abuelo};
+  \node[p] (aa) at (1.4,0) {\icg{1f475}\\ la abuela};
+  \node[p] (pa) at (-4.2,-2.4) {\icg{1f468}\\ el padre};
+  \node[p] (ma) at (-1.4,-2.4) {\icg{1f469}\\ la madre};
+  \node[p] (ti) at (2.6,-2.4) {\icg{1f469}\\ la tía};
+  \node[p] (to) at (5.4,-2.4) {\icg{1f468}\\ el tío};
+  \node[p,draw=ColTerm,line width=1.4pt] (yo) at (-4.2,-4.8) {\icg{1f467}\\ \textbf{yo}};
+  \node[p] (he) at (-1.4,-4.8) {\icg{1f466}\\ el hermano};
+  \node[p] (pr) at (2.6,-4.8) {\icg{1f467}\\ la prima};
+  \node[p] (pe) at (5.4,-4.8) {\icg{1f436}\\ el perro};
+  \begin{scope}[Petroleo,line width=0.8pt]
+  \draw[double,double distance=1.5pt] (ab)--(aa); \draw[double,double distance=1.5pt] (pa)--(ma); \draw[double,double distance=1.5pt] (ti)--(to);
+  \draw (0,0)--(0,-1.2) -| (ma.north); \draw (0,-1.2) -| (ti.north);
+  \draw (-2.8,-2.4)--(-2.8,-3.6) -| (yo.north); \draw (-2.8,-3.6) -| (he.north);
+  \draw (4,-2.4)--(4,-3.6) -| (pr.north);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l l@{}}
+\textbf{masculino} & \textbf{femenino} & \textbf{plural (both)}\\\midrule
+el abuel\mo{o} & la abuel\fa{a} & los abuelos \color{Gris}grandparents\\
+el padre & la madre & los padres \color{Gris}parents\\
+el herman\mo{o} & la herman\fa{a} & los hermanos \color{Gris}brothers and sisters\\
+el tí\mo{o} & la tí\fa{a} & los tíos\\
+el prim\mo{o} & la prim\fa{a} & los primos \color{Gris}cousins\\
+el hij\mo{o} & la hij\fa{a} & los hijos \color{Gris}children\\
+el niet\mo{o} & la niet\fa{a} & los nietos \color{Gris}grandchildren\\
+el marido & la mujer & \\
+\end{tabular}\end{center}
+
+\textbf{Las mascotas}: \ic{1f436} el perro · \ic{1f431} el gato \qquad \textit{Tenemos un perro, Toby.}
+
+\subsection[Los posesivos]{Los posesivos \gl{My, your, his\ldots}}
+
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\color{Gris}}l l l l@{}}
+ & \textbf{one thing} & \textbf{several things} & \\\midrule
+yo & mi & mi\C{s} & mi padre · mis padres\\
+tú & tu & tu\C{s} & tu madre · tus primos\\
+él, ella, usted & su & su\C{s} & su hermano · sus abuelos\\
+nosotros & nuestr\mo{o} / nuestr\fa{a} & nuestr\mo{os} / nuestr\fa{as} & nuestr\fa{a} madre · nuestr\mo{os} tíos\\
+vosotros & vuestr\mo{o} / vuestr\fa{a} & vuestr\mo{os} / vuestr\fa{as} & vuestr\fa{a} abuela\\
+ellos, ellas, ustedes & su & su\C{s} & su madre · sus hijos\\
+\end{tabular}\end{center}
+
+The possessive agrees with the \textbf{thing / person you have}, not with the owner:
+\ej Marta y Pablo: «Carmen es nuestr\fa{a} abuela.» \quad (abuela $\to$ feminine)
+
+\ojo \mal{Nuestro madre} $\to$ Nuestr\fa{a} madre \bien \qquad \textbf{su} = his, her, their, your (formal): \textit{Rosa es la madre de Sofía $\to$ Rosa es \textbf{su} madre.}
+
+\subsection[Los números del 30 al 100]{Los números del 30 al 100 \gl{Numbers 30–100}}
+
+Each ten looks like its number: look at the beginning.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}\Large
+\begin{tabular}{@{}r@{\quad}l@{\qquad$\to$\qquad}r@{\quad}l@{}}
+3 & \C{tre}s    & 30 & \C{tre}inta\\
+4 & \C{cua}tro  & 40 & \C{cua}renta\\
+5 & \C{cinc}o   & 50 & \C{cinc}uenta\\
+6 & \C{se}is    & 60 & \C{se}senta\\
+7 & \C{s}i\C{e}te   & 70 & \C{se}tenta\\
+8 & \C{och}o    & 80 & \C{och}enta\\
+9 & \C{n}ueve   & 90 & \C{n}oventa\\
+10 & diez & 100 & cien\\
+\end{tabular}
+\end{center}
+
+\ojo Don't mix up \textbf{ses}enta (\textbf{seis}, 6) and \textbf{set}enta (\textbf{siete}, 7): the \textbf{t} comes from siete. \qquad nueve $\to$ \textbf{no}venta \bien\quad \mal{nueventa}
+
+\subsubsection{Decena + y + unidad}
+\begin{center}\large\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}r@{\quad}l@{\qquad\qquad}r@{\quad}l@{}}
+31 & treinta \textbf{y} uno & 62 & sesenta \textbf{y} dos\\
+47 & cuarenta \textbf{y} siete & 72 & setenta \textbf{y} dos\\
+58 & cincuenta \textbf{y} ocho & 99 & noventa \textbf{y} nueve\\
+\end{tabular}
+\end{center}
+
+\textbf{y} only goes between the ten and the unit, and they are three words: \textit{treinta y uno} (from 16 to 29 it is one word: \textit{dieciséis, veintiuno}).
+
+\subsection[La edad]{La edad \gl{Age}}
+
+\begin{center}\large
+¿Cuántos años \textbf{tienes}? \quad$\to$\quad \textbf{Tengo} trece \textbf{años}.
+\end{center}
+
+\begin{itemize}
+\item Mi abuelo \textbf{tiene} setenta y dos años. \quad Mi madre \textbf{tiene} cuarenta y cinco años.
+\item Before años, \textit{uno} $\to$ \textit{un}: \textit{treinta y \textbf{un} años}.
+\end{itemize}
+
+\ojo Age uses \textbf{tener}, not ser: \mal{Soy trece} $\to$ Tengo trece años \bien
+
+% ================================================================
+\capitulo{¿Cómo es?}{What is he / she like? · Unidad 4, Lección 8}
+
+\subsection[El cuerpo]{El cuerpo \gl{The body}}
+
+\begin{center}\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{@{}c l @{\qquad} c l @{\qquad} c l@{}}
+\icg{1f464} & la cabeza & \icg{1f444} & la boca & \icg{270b} & la mano\\
+\icg{1f487} & el pelo & \icg{1f443} & la nariz & \icg{1f9b5} & la pierna\\
+\icg{1f440} & los ojos & \icg{1f442} & las orejas & \icg{1f9b6} & el pie\\
+ & & \icg{1f4aa} & el brazo & & \\
+\end{tabular}\end{center}
+
+\begin{minipage}{0.25\linewidth}\centering\includegraphics[height=4cm]{img/alien-a}\end{minipage}%
+\begin{minipage}{0.73\linewidth}
+¿Cuánt\mo{os} ojos tiene? \quad Tiene tres ojos.\par
+¿Cuánt\fa{as} orejas tiene? \quad Tiene dos orejas.\par
+¿Cuánt\fa{as} piernas tiene? \quad Tiene dos piernas.\par\medskip
+el ojo $\to$ ¿cuánt\mo{os}? \qquad la oreja $\to$ ¿cuánt\fa{as}? (§\,0.4)
+\end{minipage}
+
+\subsection[Los colores]{Los colores \gl{Colours}}
+
+\newcommand{\col}[2]{\tikz[baseline=-0.6ex]\fill[#1,draw=black!30] (0,0) circle (0.18);\ #2}
+\begin{center}\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l l l l@{}}
+\multicolumn{2}{@{}l}{\textbf{-o / -a: they change}} & \multicolumn{2}{l}{\textbf{they don't change}}\\
+\col{red!80!black}{roj\mo{o} / roj\fa{a}} & \col{yellow!90!orange}{amarill\mo{o} / amarill\fa{a}} & \col{green!60!black}{verde} & \col{blue!70}{azul}\\
+\col{white}{blanc\mo{o} / blanc\fa{a}} & \col{black}{negr\mo{o} / negr\fa{a}} & \col{brown!80!black}{marrón} & \col{gray}{gris}\\
+ & & \col{pink}{rosa} & \col{orange}{naranja}\\
+\end{tabular}\end{center}
+
+\begin{itemize}
+\item ¿De qué color \textbf{es} la cabeza? \quad La cabeza es verde.
+\item ¿De qué color \textbf{tiene} los ojos? \quad Tiene los ojos azul\C{es}. \quad (plural: verde\C{s}, azul\C{es}, marron\C{es})
+\end{itemize}
+
+\subsection[Los adjetivos de descripción]{Los adjetivos de descripción \gl{Describing people}}
+
+\begin{center}\renewcommand{\arraystretch}{1.3}\large
+\begin{tabular}{@{}l@{\enspace$\leftrightarrow$\enspace}l @{\qquad\qquad} l@{\enspace$\leftrightarrow$\enspace}l@{}}
+alto & bajo & joven & mayor\\
+delgado & gordo & rubio & moreno\\
+\multicolumn{2}{@{}l}{calvo} & \multicolumn{2}{l}{} \\
+\end{tabular}\end{center}
+
+They agree with the person (§\,0.3):
+
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l l@{}}
+Mi padre es alt\mo{o} y rubi\mo{o}. & Mi madre es alt\fa{a} y rubi\fa{a}.\\
+Mis primos son alt\mo{os} y rubi\mo{os}. & Mis primas son alt\fa{as} y rubi\fa{as}.\\
+\end{tabular}\end{center}
+
+\ojo \mal{Mis primas son rubios} $\to$ Mis primas son rubi\fa{as} \bien \qquad joven $\to$ jóvenes · mayor $\to$ mayores
+
+\subsection[El pelo y los ojos]{El pelo y los ojos \gl{Hair and eyes}}
+
+\begin{center}\renewcommand{\arraystretch}{1.4}\large
+\begin{tabular}{@{}l l@{}}
+tiene \textbf{el pelo} & largo · corto \quad + \quad liso · rizado · ondulado\\
+ & rubio · moreno\\
+tiene \textbf{los ojos} & azules · verdes · marrones · negros\\
+tiene & barba · bigote \quad\color{Gris}(no article)\\
+\end{tabular}\end{center}
+
+\begin{itemize}
+\item Order: \textit{el pelo} + length + shape: Tiene el pelo \textbf{largo} y \textbf{rizado}.
+\item Pelo and ojos have their own gender: el pelo rubi\mo{o} (also for a woman), los ojos verde\C{s}.
+\end{itemize}
+
+\subsection[¿Es, tiene o lleva?]{¿Es, tiene o lleva? \gl{Ser, tener or llevar?}}
+
+\begin{center}\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}p{0.29\linewidth} p{0.31\linewidth} p{0.31\linewidth}@{}}
+\textbf{\large ES} {\small\color{Gris}is} & \textbf{\large TIENE} {\small\color{Gris}has} & \textbf{\large LLEVA} {\small\color{Gris}wears}\\\midrule
++ adjective & part of you & you put it on and take it off\\
+alto · bajo · delgado · gordo · rubio · moreno · calvo · joven & el pelo largo · los ojos azules · barba · bigote & gafas · una camiseta roja · ropa\\
+\end{tabular}\end{center}
+
+\begin{itemize}
+\item \textbf{Gafas} and \textbf{barba} can go with both: \textit{lleva gafas} = \textit{tiene gafas} \bien \quad \textit{tiene barba} = \textit{lleva barba} \bien
+\item The verb agrees with the person: es / \textbf{son} · tiene / \textbf{tienen} · lleva / \textbf{llevan}\ej
+Mi abuelo \textbf{es} calvo. \quad Mis primos \textbf{son} altos.\ej
+Mis padres \textbf{tienen} el pelo moreno. \quad Mis abuelos \textbf{llevan} gafas.
+\end{itemize}
+
+\ojo Serious mistakes: \textbf{ser} with a thing, or \textbf{tener / llevar} with an adjective.
+\ej \mal{Es gafas} \qquad \mal{Es el pelo largo} \qquad \mal{Tiene alto} \qquad \mal{Lleva rubio}
+
+\subsubsection{All together}
+\begin{minipage}{0.2\linewidth}\centering\includegraphics[height=4.2cm]{img/repaso}\end{minipage}%
+\begin{minipage}{0.78\linewidth}\large
+Mi tía \textbf{es} delgada y rubia. \textbf{Tiene} el pelo corto y rizado y los ojos azules. \textbf{Lleva} gafas y una camiseta roja.
+\end{minipage}
+
+% ================================================================
+\capitulo{Mi texto}{Writing · Unidades 1–4}
+
+In the exam you get some pictures and write a text (\textbf{at least 60 words}) about yourself, a person from your family, your likes and your day. Each point of the checklist is \textbf{1 mark}, only if it is correct.
+
+\subsection[La checklist]{La checklist \gl{10 marks}}
+
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}r l l@{}}
+1 & Name and age & Me llamo\ldots, tengo\ldots años (§\,3.4)\\
+2 & A family member with a possessive & mi tía, mi abuelo (§\,3.1, 3.2)\\
+3 & Description with \textbf{es} & es alta y rubia (§\,4.3)\\
+4 & Description with \textbf{tiene} & tiene el pelo corto (§\,4.4)\\
+5 & Description with \textbf{lleva} & lleva gafas (§\,4.5)\\
+6 & A like with \textbf{gustar}, correct agreement & me gusta / me gustan (§\,2.3)\\
+7 & An opinion with \textbf{ser + muy + adjective} & es muy divertida (§\,2.5)\\
+8 & Two things from your day with the time & me despierto a las siete (§\,1.1, 1.5)\\
+9 & An irregular verb, correct & vuelvo, salgo, juego\ldots (§\,1.4)\\
+10 & At least 60 words & \\
+\end{tabular}\end{center}
+
+\subsection[Paso a paso]{Paso a paso \gl{Step by step}}
+
+\begin{center}
+\begin{tabular}{ccc}
+\includegraphics[height=3.6cm]{img/repaso} & \raisebox{1.2cm}{\includegraphics[height=1.6cm]{iconos/1f3b5}} & \raisebox{1.2cm}{\includegraphics[height=1.6cm]{iconos/23f0}}\\
+\small 1 · mi tía & \small 2 · la música & \small 3 · mi día\\
+\end{tabular}
+\end{center}
+
+\newcommand{\paso}[2]{\par\smallskip\noindent\textbf{\color{Petroleo}#1}\par #2\par}
+\newcommand{\pt}[1]{\,\textcolor{ColTerm}{\scriptsize\textbf{[#1]}}}
+
+\paso{Start with yourself.}{¡Hola! Me llamo Lucas y tengo catorce años.\pt{1}}
+
+\paso{Picture 1: a family member. Use es, tiene and lleva.}{Mi tía se llama Ana.\pt{2} Es delgada y rubia.\pt{3} Tiene el pelo corto y rizado y los ojos azules.\pt{4} Lleva gafas y una camiseta roja.\pt{5}}
+
+\paso{Picture 2: a like and an opinion.}{Me gusta mucho la música\pt{6}: es muy divertida.\pt{7} Pero no me gustan las matemáticas: son muy difíciles.}
+
+\paso{Picture 3: your day, with times and irregular verbs.}{Todos los días me despierto a las siete\pt{8} y voy al instituto en bicicleta. Por la tarde vuelvo a casa a las tres\pt{8}, hago los deberes y juego al fútbol.\pt{9} Me acuesto a las diez.}
+
+\paso{Count the words.}{The whole text has 85 words.\pt{10}}
+
+\subsubsection{The final text}
+\begin{quote}
+¡Hola! Me llamo Lucas y tengo catorce años. Mi tía se llama Ana. Es delgada y rubia. Tiene el pelo corto y rizado y los ojos azules. Lleva gafas y una camiseta roja. Me gusta mucho la música: es muy divertida. Pero no me gustan las matemáticas: son muy difíciles. Todos los días me despierto a las siete y voy al instituto en bicicleta. Por la tarde vuelvo a casa a las tres, hago los deberes y juego al fútbol. Me acuesto a las diez.
+\end{quote}
+
+% ================================================================
+\clearpage
+\section*{Anexo · Tablas de verbos}
+\addcontentsline{toc}{section}{Anexo · Tablas de verbos}
+
+\subsubsection{Regulares (§\,0.2) y totalmente irregulares (§\,1.4\,C)}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\tabla{hablar}{\verbo{habl}{o}}{\verbo{habl}{as}}{\verbo{habl}{a}}{\verbo{habl}{amos}}{\verbo{habl}{áis}}{\verbo{habl}{an}}\hfill
+\tabla{comer}{\verbo{com}{o}}{\verbo{com}{es}}{\verbo{com}{e}}{\verbo{com}{emos}}{\verbo{com}{éis}}{\verbo{com}{en}}\hfill
+\tabla{vivir}{\verbo{viv}{o}}{\verbo{viv}{es}}{\verbo{viv}{e}}{\verbo{viv}{imos}}{\verbo{viv}{ís}}{\verbo{viv}{en}}
+\end{center}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\tabla{ser}{soy}{eres}{es}{somos}{sois}{son}\hspace{2cm}
+\tabla{ir}{voy}{vas}{va}{vamos}{vais}{van}
+\end{center}
+
+\subsubsection{Todos los irregulares del curso}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l l l l@{}}
+\textbf{infinitivo} & \textbf{tipo} & \textbf{yo} & \textbf{él, ella} & \textbf{nosotros}\\\midrule
+empezar & e$\to$ie & emp\C{ie}zo & emp\C{ie}za & empezamos\\
+despertarse & e$\to$ie & me desp\C{ie}rto & se desp\C{ie}rta & nos despertamos\\
+volver $\bigstar$ & o$\to$ue & v\C{ue}lvo & v\C{ue}lve & volvemos\\
+acostarse & o$\to$ue & me ac\C{ue}sto & se ac\C{ue}sta & nos acostamos\\
+dormir & o$\to$ue & d\C{ue}rmo & d\C{ue}rme & dormimos\\
+jugar $\bigstar$ & u$\to$ue & j\C{ue}go & j\C{ue}ga & jugamos\\
+vestirse & e$\to$i & me v\C{i}sto & se v\C{i}ste & nos vestimos\\
+salir & yo en -go & sal\C{go} & sale & salimos\\
+hacer & yo en -go & ha\C{go} & hace & hacemos\\
+tener $\bigstar$ & yo en -go + e$\to$ie & ten\C{go} & t\C{ie}ne & tenemos\\
+decir $\bigstar$ & yo en -go + e$\to$i & di\C{go} & d\C{i}ce & decimos\\
+ser & totalmente irr. & soy & es & somos\\
+ir & totalmente irr. & voy & va & vamos\\
+\end{tabular}\end{center}
+
+\end{document}
