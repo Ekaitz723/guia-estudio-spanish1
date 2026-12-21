@@ -496,22 +496,33 @@ interesante {\small\color{Gris}interesting} · aburrido/a {\small\color{Gris}bor
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,
-  p/.style={draw=Petroleo,line width=0.7pt,rounded corners=3pt,fill=white,inner sep=3pt,minimum width=2.3cm,align=center,font=\small}]
-  \node[p] (ab) at (-1.4,0) {\icg{1f474}\\ el abuelo};
-  \node[p] (aa) at (1.4,0) {\icg{1f475}\\ la abuela};
-  \node[p] (pa) at (-4.2,-2.4) {\icg{1f468}\\ el padre};
-  \node[p] (ma) at (-1.4,-2.4) {\icg{1f469}\\ la madre};
-  \node[p] (ti) at (2.6,-2.4) {\icg{1f469}\\ la tía};
-  \node[p] (to) at (5.4,-2.4) {\icg{1f468}\\ el tío};
-  \node[p,draw=ColTerm,line width=1.4pt] (yo) at (-4.2,-4.8) {\icg{1f467}\\ \textbf{yo}};
-  \node[p] (he) at (-1.4,-4.8) {\icg{1f466}\\ el hermano};
-  \node[p] (pr) at (2.6,-4.8) {\icg{1f467}\\ la prima};
-  \node[p] (pe) at (5.4,-4.8) {\icg{1f436}\\ el perro};
+  p/.style={draw=Petroleo,line width=0.7pt,rounded corners=3pt,fill=white,inner sep=2pt,minimum width=2.15cm,align=center,font=\small}]
+  \node[p] (ab) at (-1.26,0) {\icg{1f474}\\ el abuelo\\[-1pt] {\scriptsize\color{Gris}grandfather}};
+  \node[p] (aa) at (1.26,0) {\icg{1f475}\\ la abuela\\[-1pt] {\scriptsize\color{Gris}grandmother}};
+  \node[p] (ti) at (-7.50,-2.35) {\icg{1f469}\\ la tía\\[-1pt] {\scriptsize\color{Gris}aunt}};
+  \node[p] (to) at (-5.00,-2.35) {\icg{1f468}\\ el tío\\[-1pt] {\scriptsize\color{Gris}uncle}};
+  \node[p] (pa) at (2.50,-2.35) {\icg{1f468}\\ el padre\\[-1pt] {\scriptsize\color{Gris}father}};
+  \node[p] (ma) at (5.00,-2.35) {\icg{1f469}\\ la madre\\[-1pt] {\scriptsize\color{Gris}mother}};
+  \node[p] (pr) at (-7.50,-4.7) {\icg{1f466}\\ el primo\\[-1pt] {\scriptsize\color{Gris}cousin}};
+  \node[p] (pi) at (-5.00,-4.7) {\icg{1f467}\\ la prima\\[-1pt] {\scriptsize\color{Gris}cousin}};
+  \node[p] (ha) at (-1.26,-4.7) {\icg{1f467}\\ la hermana\\[-1pt] {\scriptsize\color{Gris}sister}};
+  \node[p] (ho) at (1.26,-4.7) {\icg{1f466}\\ el hermano\\[-1pt] {\scriptsize\color{Gris}brother}};
+  \node[p,draw=ColTerm,line width=1.4pt] (yo) at (3.76,-4.7) {\icg{1f468}\\ \textbf{yo}\\[-1pt] {\scriptsize\color{Gris}el marido}};
+  \node[p] (mu) at (6.26,-4.7) {\icg{1f469}\\ la mujer\\[-1pt] {\scriptsize\color{Gris}wife}};
+  \node[p] (so) at (-2.50,-7.05) {\icg{1f466}\\ el sobrino\\[-1pt] {\scriptsize\color{Gris}nephew}};
+  \node[p] (sa) at (0.00,-7.05) {\icg{1f467}\\ la sobrina\\[-1pt] {\scriptsize\color{Gris}niece}};
+  \node[p] (hi) at (3.76,-7.05) {\icg{1f466}\\ el hijo\\[-1pt] {\scriptsize\color{Gris}son}};
+  \node[p] (hj) at (6.26,-7.05) {\icg{1f467}\\ la hija\\[-1pt] {\scriptsize\color{Gris}daughter}};
+  \node[p] (ni) at (2.50,-9.4) {\icg{1f466}\\ el nieto\\[-1pt] {\scriptsize\color{Gris}grandson}};
+  \node[p] (na) at (5.00,-9.4) {\icg{1f467}\\ la nieta\\[-1pt] {\scriptsize\color{Gris}granddaughter}};
   \begin{scope}[Petroleo,line width=0.8pt]
-  \draw[double,double distance=1.5pt] (ab)--(aa); \draw[double,double distance=1.5pt] (pa)--(ma); \draw[double,double distance=1.5pt] (ti)--(to);
-  \draw (0,0)--(0,-1.2) -| (ma.north); \draw (0,-1.2) -| (ti.north);
-  \draw (-2.8,-2.4)--(-2.8,-3.6) -| (yo.north); \draw (-2.8,-3.6) -| (he.north);
-  \draw (4,-2.4)--(4,-3.6) -| (pr.north);
+  \draw[double,double distance=1.5pt] (ab)--(aa); \draw[double,double distance=1.5pt] (ti)--(to); \draw[double,double distance=1.5pt] (pa)--(ma); \draw[double,double distance=1.5pt] (yo)--(mu);
+  \draw (0,0)--(0,-1.2) -| (to.north); \draw (0,-1.2) -| (pa.north);
+  \draw (-6.26,-2.35)--(-6.26,-3.55) -| (pr.north); \draw (-6.26,-3.55) -| (pi.north);
+  \draw (3.76,-2.35)--(3.76,-3.55) -| (ha.north); \draw (3.76,-3.55) -| (ho.north); \draw (3.76,-3.55) -- (yo.north);
+  \draw (ha.south)--(-1.26,-5.9) -| (so.north); \draw (-1.26,-5.9) -| (sa.north);
+  \draw (5.00,-4.7)--(5.00,-5.9) -| (hi.north); \draw (5.00,-5.9) -| (hj.north);
+  \draw (hi.south)--(3.76,-8.25) -| (ni.north); \draw (3.76,-8.25) -| (na.north);
   \end{scope}
 \end{tikzpicture}
 \end{center}
@@ -522,22 +533,24 @@ interesante {\small\color{Gris}interesting} · aburrido/a {\small\color{Gris}bor
 el abuel\mo{o} & la abuel\fa{a} & los abuelos \color{Gris}grandparents\\
 el padre & la madre & los padres \color{Gris}parents\\
 el herman\mo{o} & la herman\fa{a} & los hermanos \color{Gris}brothers and sisters\\
-el tí\mo{o} & la tí\fa{a} & los tíos\\
+el tí\mo{o} & la tí\fa{a} & los tíos \color{Gris}uncles and aunts\\
 el prim\mo{o} & la prim\fa{a} & los primos \color{Gris}cousins\\
 el hij\mo{o} & la hij\fa{a} & los hijos \color{Gris}children\\
 el niet\mo{o} & la niet\fa{a} & los nietos \color{Gris}grandchildren\\
-el marido & la mujer & \\
+el sobrin\mo{o} & la sobrin\fa{a} & los sobrinos \color{Gris}nephews and nieces\\
+el marido & la mujer & \color{Gris}husband / wife\\
 \end{tabular}\end{center}
 
 \textbf{Las mascotas}: \ic{1f436} el perro · \ic{1f431} el gato \qquad \textit{Tenemos un perro, Toby.}
 \seeall{V4}{all the family words and pets}
 
 
+\needspace{12\baselineskip}
 \subsection[Los posesivos]{Los posesivos \gl{My, your, his\ldots}}
 
 \begin{center}\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}>{\color{Gris}}l l l l@{}}
- & \textbf{one thing} & \textbf{several things} & \\\midrule
+ & \textbf{singular} & \textbf{plural} & \\\midrule
 yo & mi & mi\C{s} & mi padre · mis padres\\
 tú & tu & tu\C{s} & tu madre · tus primos\\
 él, ella, usted & su & su\C{s} & su hermano · sus abuelos\\
